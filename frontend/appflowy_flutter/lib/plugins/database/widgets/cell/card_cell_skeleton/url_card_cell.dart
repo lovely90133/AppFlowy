@@ -55,8 +55,7 @@ class _URLCellState extends State<URLCardCell> {
 
   bool _handleGlobalKeyEvent(KeyEvent event) {
     final keyboard = HardwareKeyboard.instance;
-    final canOpenLink = event is KeyDownEvent &&
-        (keyboard.isControlPressed || keyboard.isMetaPressed);
+    final canOpenLink = keyboard.isControlPressed || keyboard.isMetaPressed;
     if (canOpenLink != isLinkClickable) {
       setState(() => isLinkClickable = canOpenLink);
     }
